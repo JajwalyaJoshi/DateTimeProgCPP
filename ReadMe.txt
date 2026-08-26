@@ -229,7 +229,7 @@ Error handling is provided for file operations and memory allocation failures.
 
 Future Improvements
 
-Possible enhancements include: (To be checked)
+Possible enhancements include: (To do)
 
 Full calendar validation (e.g., rejecting February 31st).
 Support for leap years.
