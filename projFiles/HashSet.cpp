@@ -16,7 +16,7 @@ StringHashSet::StringHashSet()
       bucketCount_(InitialBucketCount),
       elementCount_(0U)
 {
-    buckets_ = new (std::nothrow) Node*;
+    buckets_ = new (std::nothrow) Node*[bucketCount_]();
 
     if (buckets_ == nullptr)
     {
@@ -26,11 +26,11 @@ StringHashSet::StringHashSet()
 
 StringHashSet::~StringHashSet()
 {
-//TODO: cleanup
-//   clear();
-//   delete[] buckets_;
-//    buckets_= nullptr;
-//   bucketCount_ = 0U;
+
+   clear();
+   delete[] buckets_;
+   buckets_= nullptr;
+   bucketCount_ = 0U;
 }
 
 bool StringHashSet::isInitialized() const
@@ -129,7 +129,7 @@ bool StringHashSet::rehash()
     const std::size_t newBucketCount = bucketCount_ * 2U;
 
     Node** newBuckets =
-        new (std::nothrow) Node*;
+        new (std::nothrow) Node*[newBucketCount]();
 
     if (newBuckets == nullptr)
     {
