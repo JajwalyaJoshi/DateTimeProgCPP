@@ -1,0 +1,15 @@
+Debug/
+Release/
+build/
+bin/
+obj/
+
+.codelite/
+
+*.exe
+*.o
+*.obj
+*.log
+
+*.mk
+Makefile
